@@ -16,6 +16,19 @@
             "useNormalizedOHMUrl": true
           }
         }
+      },
+      {
+        "name": "oniro",
+        "compileSdkVersion": 23,
+        "compatibleSdkVersion": 20,
+        "targetSdkVersion": 23,
+        "runtimeOS": "OpenHarmony",
+        "buildOption": {
+          "strictMode": {
+            "caseSensitiveCheck": true,
+            "useNormalizedOHMUrl": true
+          }
+        }
       }
     ],
     "buildModeSet": [
@@ -35,7 +48,8 @@
         {
           "name": "default",
           "applyToProducts": [
-            "default"
+            "default",
+            "oniro"
           ]
         }
       ]

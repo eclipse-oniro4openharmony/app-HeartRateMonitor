@@ -1,11 +1,11 @@
 {
   "modelVersion": "5.0.2",
-  "name": "bmicalculator",
+  "name": "heart-rate-monitor",
   "version": "1.0.0",
-  "description": "Please describe the basic information.",
+  "description": "Heart rate measurement for watches",
   "main": "",
   "author": "",
-  "license": "",
+  "license": "Apache-2.0",
   "dependencies": {
   },
   "devDependencies": {

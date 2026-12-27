@@ -5,9 +5,6 @@
     "description": "$string:module_desc",
     "mainElement": "EntryAbility",
     "deviceTypes": [
-      "phone",
-      "tablet",
-      "2in1",
       "wearable"
     ],
     "deliveryWithInstall": true,
@@ -18,10 +15,11 @@
         "name": "EntryAbility",
         "srcEntry": "./ets/entryability/EntryAbility.ets",
         "description": "$string:EntryAbility_desc",
-        "icon": "$media:heart",
-        "label": "$string:EntryAbility_label",
+        "icon": "$media:app_layered_image",
+        "label": "$string:app_name",
         "startWindowIcon": "$media:heart",
         "startWindowBackground": "$color:start_window_background",
+        "launchType": "singleton",
         "exported": true,
         "skills": [
           {
@@ -33,52 +31,18 @@
             ]
           }
         ]
-      },
+      }
     ],
     "requestPermissions": [
       {
         "name": "ohos.permission.READ_HEALTH_DATA",
-        "reason": "$string:permission_reason_read_health_data",
+        "reason": "$string:reason_heart",
         "usedScene": {
           "abilities": [
             "EntryAbility"
           ],
-          "when": "always"
+          "when": "inuse"
         }
-      },
-      {
-        "name": "ohos.permission.DISTRIBUTED_DATASYNC",
-        "reason": "$string:permission_reason_datasync",
-        "usedScene": {
-          "abilities": [
-            "EntryAbility"
-          ],
-          "when": "always"
-        }
-      },
-      {
-        "name": "ohos.permission.KEEP_BACKGROUND_RUNNING",
-        "reason": "$string:permission_reason_keep_background_running",
-        "usedScene": {
-          "abilities": [
-            "EntryAbility"
-          ],
-          "when": "always"
-        }
-      }
-    ],
-    "extensionAbilities": [
-      {
-        "name": "EntryBackupAbility",
-        "srcEntry": "./ets/entrybackupability/EntryBackupAbility.ets",
-        "type": "backup",
-        "exported": false,
-        "metadata": [
-          {
-            "name": "ohos.extension.backup",
-            "resource": "$profile:backup_config"
-          }
-        ],
       }
     ]
   }

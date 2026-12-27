@@ -4,40 +4,55 @@ Video tutorial of HarmonyOS wearable app development with sensor usage: [link](h
 
 Demo app is located at `demo` folder.
 
-**Notice**: In order to use the application, you need to regenerate your own device signature.
-
-## Content table
-1. [Overview](#overview)
-2. [Features](#features)
-3. [Setup Instructions](#setup-instructions)
-
-
 ## Overview
-This OpenHarmony-based smartwatch application monitors real-time heart rate using the built-in sensor.
-UI effects is as following:
-![image1.jpg](images%2Fimage1.jpg)
-![image2.jpg](images%2Fimage2.jpg)
+
+Heart Rate Monitor measures the pulse on watches with OpenHarmony or HarmonyOS. It
+follows the pulse for half a minute and shows the average, the lowest and the highest
+value, and keeps a history on the watch.
+
+<p>
+  <img src="images/start.png" width="220" alt="Start page with the last measurement" />
+  <img src="images/measuring.png" width="220" alt="Measuring, with a ring for the remaining time" />
+  <img src="images/history.png" width="220" alt="Chart and list of earlier measurements" />
+</p>
+
+The screenshots were made with simulated values.
+
 ## Features
-**Real-time Heart Rate Monitoring** — continuously listens to heart rate changes
 
-**Interactive UI** — ring progress for heart rate, visual timer, and toggle start/stop
+- **Measurement of 30 seconds**, counted from the first real pulse, with the live value,
+  a ring for the time left and a heart that beats along.
+- **No made-up results**: a watch that is not worn reports 0 or nonsense. Such values are
+  ignored, and without a steady pulse the app says how to wear the watch.
+- **History** of the last 60 measurements, as a chart and a list. It never leaves the watch.
+- **Permission on demand**: access to the heart rate is requested when a measurement starts.
+- For square and round screens of any size.
 
-**Permission Handling** — dynamically requests runtime permissions for health data
+The app compares the result with the usual resting range of adults, 60 to 100 beats per
+minute. That is information and not a diagnosis; the app is no medical device.
 
-## Setup Instruction
-**1. Clone the repository**
+## Code
+
+| Path in `app-HeartRateMonitor/entry/src/main/ets` | |
+|---|---|
+| `logic/Measure.ts` | Rules of a measurement, history and chart, without any system API |
+| `common/HeartSensor.ets` | Permission and sensor |
+| `common/HistoryStore.ets` | Storage |
+| `pages/Index.ets` | All screens |
+
+## Build
+
+The project has two products: `oniro` for OpenHarmony (API 20 or later) and `default` for
+HarmonyOS 5.1.
+
 ```bash
-git clone https://github.com/imansmallapple/app-heartratemonitor.git
+cd app-HeartRateMonitor
+oniro-app sign --product oniro
+oniro-app build --product oniro
 ```
 
-**2. Build and Deploy**
-* Ensure you are using API level 18 
-* Confirm your app is a `system-level` application
-* Connect the watch using IP connection
-* Sign the application with valid signature configurations
-* Click `run` on DevEco Studio to install the application
+A version tag builds the app and publishes it to the [Oniro App Store](https://store.iparo.app).
 
-> **Note:**
->
-> See this [tutorial](https://docs.oniroproject.org/application-development/codeLabs/) for how to configure the project as a `system-level` application.
+## License
 
+Apache License 2.0, see [LICENSE](LICENSE).

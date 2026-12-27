@@ -2,35 +2,83 @@
   "string": [
     {
       "name": "module_desc",
-      "value": "module description"
+      "value": "Heart rate measurement for watches"
     },
     {
       "name": "EntryAbility_desc",
-      "value": "description"
+      "value": "Measures the heart rate"
     },
     {
-      "name": "EntryAbility_label",
-      "value": "label"
+      "name": "reason_heart",
+      "value": "Measures your heart rate when you start a measurement"
     },
     {
-      "name": "permission_reason_read_health_data",
-      "value": ""
+      "name": "bpm",
+      "value": "bpm"
     },
     {
-      "name": "permission_reason_activity_motion",
-      "value": ""
+      "name": "measure",
+      "value": "Measure"
     },
     {
-      "name": "permission_reason_datasync",
-      "value": ""
+      "name": "how_to",
+      "value": "Wear the watch snugly and keep still for half a minute."
     },
     {
-      "name": "permission_reason_keep_background_running",
-      "value": ""
+      "name": "searching",
+      "value": "Looking for your pulse…"
     },
     {
-      "name": "heart_rate_monitor",
-      "value": "Heart Rate Monitor"
+      "name": "seconds",
+      "value": "%d s, keep still"
+    },
+    {
+      "name": "cancel",
+      "value": "Cancel"
+    },
+    {
+      "name": "range",
+      "value": "Between %d and %d"
+    },
+    {
+      "name": "done",
+      "value": "Done"
+    },
+    {
+      "name": "again",
+      "value": "Try again"
+    },
+    {
+      "name": "back",
+      "value": "Back"
+    },
+    {
+      "name": "zone_below",
+      "value": "Below the usual resting range of 60 to 100"
+    },
+    {
+      "name": "zone_usual",
+      "value": "Within the usual resting range"
+    },
+    {
+      "name": "zone_above",
+      "value": "Above the usual resting range of 60 to 100"
+    },
+    {
+      "name": "problem_no_pulse",
+      "value": "No steady pulse found. Wear the watch snugly, a finger above the wrist bone, and keep still."
+    },
+    {
+      "name": "problem_permission",
+      "value": "Measuring needs access to your heart rate. Try again and allow it, or do so in the settings."
+    },
+    {
+      "name": "problem_sensor",
+      "value": "This device has no heart rate sensor that the app can use."
+    },
+    {
+      "name": "disclaimer",
+      "value": "For information only, not for medical use. Measurements stay on your watch."
     }
   ]
 }
